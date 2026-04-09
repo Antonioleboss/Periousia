@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Periousia — Conseil en investissement financier</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a2e; background: #fff; }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid #e8edf4;
+      background: #fff;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 20px; font-weight: 600; color: #185FA5; letter-spacing: 0.04em; }
+    .logo span { color: #888; font-weight: 400; font-size: 13px; margin-left: 8px; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 14px; color: #555; text-decoration: none; }
+    .nav-links a:hover { color: #185FA5; }
+    .btn-primary {
+      background: #185FA5; color: #fff; border: none;
+      padding: 10px 22px; border-radius: 8px;
+      font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary:hover { background: #0C447C; }
+
+    .hero {
+      background: linear-gradient(135deg, #042C53 0%, #185FA5 100%);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: #B5D4F4;
+      font-size: 12px; font-weight: 600;
+      padding: 5px 16px; border-radius: 20px;
+      margin-bottom: 1.5rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero h1 { font-size: 42px; font-weight: 600; color: #fff; line-height: 1.2; margin-bottom: 1.2rem; }
+    .hero h1 em { color: #B5D4F4; font-style: normal; }
+    .hero p { font-size: 17px; color: #B5D4F4; max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-hero { background: #fff; color: #185FA5; border: none; padding: 13px 30px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-hero:hover { background: #E6F1FB; }
+    .btn-hero-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.5); padding: 13px 30px; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; text-decoration: none; }
+    .btn-hero-outline:hover { border-color: #fff; }
+
+    .stats {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      background: #fff;
+      border-bottom: 1px solid #e8edf4;
+    }
+    .stat-item { text-align: center; padding: 1.8rem 2.5rem; border-right: 1px solid #e8edf4; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: 30px; font-weight: 700; color: #185FA5; }
+    .stat-label { font-size: 13px; color: #888; margin-top: 4px; }
+
+    section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+    section.full { max-width: 100%; padding: 4rem 2rem; }
+    .section-tag { font-size: 12px; color: #185FA5; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .section-title { font-size: 28px; font-weight: 600; margin-bottom: 0.75rem; }
+    .section-sub { font-size: 15px; color: #666; line-height: 1.7; max-width: 600px; margin-bottom: 2.5rem; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .service-card {
+      background: #fff;
+      border: 1px solid #e8edf4;
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: box-shadow 0.2s;
+    }
+    .service-card:hover { box-shadow: 0 4px 20px rgba(24,95,165,0.1); }
+    .service-icon { width: 44px; height: 44px; border-radius: 10px; background: #E6F1FB; display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem; }
+    .service-icon svg { width: 22px; height: 22px; stroke: #185FA5; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .service-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 0.6rem; }
+    .service-card p { font-size: 13px; color: #666; line-height: 1.6; }
+
+    .process-section { background: #f7f9fc; padding: 4rem 2rem; }
+    .process-inner { max-width: 1100px; margin: 0 auto; }
+    .steps { display: flex; gap: 0; flex-wrap: wrap; margin-top: 2rem; }
+    .step { flex: 1; min-width: 200px; padding: 1.5rem 1.5rem 1.5rem 0; position: relative; }
+    .step:not(:last-child)::after { content: '→'; position: absolute; right: -4px; top: 1.8rem; color: #185FA5; font-size: 20px; }
+    .step-num { font-size: 11px; font-weight: 700; color: #185FA5; letter-spacing: 0.1em; margin-bottom: 0.6rem; }
+    .step h4 { font-size: 15px; font-weight: 600; margin-bottom: 0.4rem; }
+    .step p { font-size: 13px; color: #666; line-height: 1.5; }
+
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .why-item { display: flex; gap: 12px; align-items: flex-start; padding: 1.1rem; background: #f7f9fc; border-radius: 10px; }
+    .why-dot { width: 8px; height: 8px; border-radius: 50%; background: #185FA5; margin-top: 7px; flex-shrink: 0; }
+    .why-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .why-item p { font-size: 13px; color: #666; line-height: 1.5; }
+
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .testimonial { background: #fff; border: 1px solid #e8edf4; border-radius: 12px; padding: 1.75rem; }
+    .stars { color: #EF9F27; font-size: 15px; margin-bottom: 0.9rem; }
+    .testimonial blockquote { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 1.1rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .author-avatar { width: 38px; height: 38px; border-radius: 50%; background: #E6F1FB; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #185FA5; flex-shrink: 0; }
+    .author-name { font-size: 13px; font-weight: 600; }
+    .author-role { font-size: 12px; color: #888; }
+
+    .cta-section { background: #042C53; text-align: center; padding: 4.5rem 2rem; }
+    .cta-section h2 { font-size: 30px; font-weight: 600; color: #fff; margin-bottom: 0.75rem; }
+    .cta-section p { font-size: 16px; color: #B5D4F4; margin-bottom: 2.5rem; }
+    .contact-form { max-width: 480px; margin: 0 auto; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 2.25rem; text-align: left; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; color: #85B7EB; margin-bottom: 6px; font-weight: 600; letter-spacing: 0.04em; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 14px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; color: #fff; font-size: 14px; outline: none; font-family: inherit; }
+    .form-group input::placeholder { color: rgba(255,255,255,0.4); }
+    .form-group select { color: #fff; }
+    .form-group select option { background: #042C53; color: #fff; }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .btn-submit { width: 100%; background: #fff; color: #185FA5; border: none; padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 4px; font-family: inherit; }
+    .btn-submit:hover { background: #E6F1FB; }
+
+    footer { background: #fff; border-top: 1px solid #e8edf4; padding: 1.75rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-logo { font-size: 17px; font-weight: 600; color: #185FA5; }
+    footer p { font-size: 13px; color: #888; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 28px; }
+      .stat-item { padding: 1.2rem 1.5rem; }
+      .step:not(:last-child)::after { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <span class="logo">Periousia <span>Conseil en investissement</span></span>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#approche">Approche</a>
+    <a href="#temoignages">Témoignages</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="btn-primary">Prendre rendez-vous</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Conseil en investissement financier</div>
+  <h1>Faites fructifier<br>votre <em>patrimoine</em> avec<br>une stratégie sur mesure</h1>
+  <p>Antoine Labat accompagne les chefs d'entreprise et entrepreneurs dans la structuration, la protection et la croissance de leur capital.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-hero">Consultation gratuite</a>
+    <a href="#services" class="btn-hero-outline">Découvrir nos services</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat-item"><div class="stat-num">+12 ans</div><div class="stat-label">d'expertise financière</div></div>
+  <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">entrepreneurs accompagnés</div></div>
+  <div class="stat-item"><div class="stat-num">94%</div><div class="stat-label">de clients satisfaits</div></div>
+  <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">indépendant & objectif</div></div>
+</div>
+
+<section id="services">
+  <div class="section-tag">Nos services</div>
+  <div class="section-title">Des solutions adaptées aux entrepreneurs</div>
+  <p class="section-sub">Chaque chef d'entreprise a une situation unique. Periousia vous propose des stratégies personnalisées pour chacune de vos problématiques.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polyline points="3 3 3 21 21 21"/><polyline points="7 12 11 8 15 12 19 8"/></svg>
+      </div>
+      <h3>Gestion de patrimoine</h3>
+      <p>Structuration globale de votre patrimoine personnel et professionnel pour une transmission optimisée.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Optimisation fiscale</h3>
+      <p>Stratégies légales pour réduire votre pression fiscale et maximiser votre net après impôt.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      </div>
+      <h3>Diversification & placements</h3>
+      <p>Allocation d'actifs sur mesure : bourse, private equity, immobilier, SCPI, fonds structurés.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h3>Préparation retraite</h3>
+      <p>Anticipez votre sortie d'entreprise avec des solutions PER, assurance-vie et revenus passifs.</p>
+    </div>
+  </div>
+</section>
+
+<div class="process-section" id="approche">
+  <div class="process-inner">
+    <div class="section-tag">Notre approche</div>
+    <div class="section-title">Un accompagnement en 4 étapes</div>
+    <p class="section-sub">Un processus structuré pour une vision claire de votre situation et des recommandations actionnables.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">ÉTAPE 01</div>
+        <h4>Diagnostic</h4>
+        <p>Analyse complète de votre patrimoine, de votre fiscalité et de vos objectifs.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">ÉTAPE 02</div>
+        <h4>Stratégie</h4>
+        <p>Élaboration d'un plan personnalisé aligné sur vos ambitions à court et long terme.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">ÉTAPE 03</div>
+        <h4>Mise en œuvre</h4>
+        <p>Déploiement des solutions retenues avec sélection rigoureuse des meilleurs véhicules.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">ÉTAPE 04</div>
+        <h4>Suivi</h4>
+        <p>Reporting régulier et ajustements en fonction des évolutions de marché et de vie.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="section-tag">Pourquoi nous choisir</div>
+  <div class="section-title">Un conseil indépendant et objectif</div>
+  <p class="section-sub">Aucun conflit d'intérêt, aucune commission cachée. Vos intérêts sont notre seule priorité.</p>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div><h4>Indépendance totale</h4><p>Aucune rémunération de la part de produits financiers ou d'assureurs.</p></div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div><h4>Expertise reconnue</h4><p>Plus de 12 ans d'expérience auprès des dirigeants et entrepreneurs.</p></div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div><h4>Sur-mesure</h4><p>Chaque stratégie est construite spécifiquement pour votre situation.</p></div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div><h4>Transparence totale</h4><p>Des honoraires clairs, sans surprise, définis ensemble dès le départ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="temoignages">
+  <div class="section-tag">Témoignages</div>
+  <div class="section-title">Ils nous font confiance</div>
+  <div class="testimonial-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Antoine a restructuré l'intégralité de mon patrimoine après la cession de ma société. Résultat : une économie fiscale significative et une sérénité totale."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">MB</div>
+        <div><div class="author-name">Marc B.</div><div class="author-role">Fondateur, cédé en 2023</div></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Un conseil indépendant, sans conflit d'intérêt. J'ai enfin une vision claire de mes investissements et de leur performance réelle."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">SC</div>
+        <div><div class="author-name">Sophie C.</div><div class="author-role">Dirigeante PME, Lyon</div></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Periousia m'a aidé à préparer ma retraite sereinement, avec une stratégie adaptée à mon statut TNS. Je recommande sans hésiter."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">PT</div>
+        <div><div class="author-name">Philippe T.</div><div class="author-role">Chef d'entreprise, Bordeaux</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section" id="contact">
+  <h2>Commençons à construire votre stratégie</h2>
+  <p>Un premier rendez-vous gratuit, sans engagement, pour faire le point sur votre situation.</p>
+  <div class="contact-form">
+    <div class="form-row">
+      <div class="form-group"><label>Prénom</label><input type="text" placeholder="Jean"></div>
+      <div class="form-group"><label>Nom</label><input type="text" placeholder="Dupont"></div>
+    </div>
+    <div class="form-group"><label>Email professionnel</label><input type="email" placeholder="jean@entreprise.fr"></div>
+    <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="+33 6 00 00 00 00"></div>
+    <div class="form-group"><label>Votre situation</label>
+      <select>
+        <option>Chef d'entreprise</option>
+        <option>En cours de cession</option>
+        <option>Entrepreneur / freelance</option>
+        <option>Dirigeant salarié</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Votre projet</label><textarea placeholder="Décrivez brièvement votre situation et vos objectifs..."></textarea></div>
+    <button class="btn-submit">Demander un rendez-vous gratuit</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Periousia</div>
+  <p>Antoine Labat — Conseiller en investissement financier</p>
+  <p style="font-size:12px;">© 2026 Periousia · Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
